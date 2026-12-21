@@ -30,16 +30,39 @@
     const captionEl = document.getElementById('caption');
     const prevBtn = document.querySelector('.prev');
     const nextBtn = document.querySelector('.next');
+    const carouselEl = document.querySelector('.carousel');
+
+    const AUTOPLAY_MS = 4500; // change to taste (e.g. 5000 = 5 seconds)
 
     let slides = [];
     let captions = [];
     let current = 0;
+    let timerId = null;
+    let isPaused = false;
 
     function show(index) {
       if (!slides.length) return;
       current = (index + slides.length) % slides.length;
       slides.forEach((img, i) => img.classList.toggle('active', i === current));
       captionEl.textContent = captions[current] || '';
+    }
+
+    function stopAutoplay() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      if (slides.length <= 1 || isPaused || document.hidden) return;
+      timerId = setInterval(() => show(current + 1), AUTOPLAY_MS);
+    }
+
+    function goTo(index) {
+      show(index);
+      startAutoplay(); // reset countdown after manual navigation
     }
 
     async function initCarousel() {
@@ -67,14 +90,30 @@
         slidesEl.appendChild(fragment);
         slides = [...slidesEl.querySelectorAll('img')];
         show(0);
+        startAutoplay();
       } catch (err) {
         captionEl.textContent = `Could not load photos: ${err.message}`;
         console.error(err);
       }
     }
 
-    prevBtn.addEventListener('click', () => show(current - 1));
-    nextBtn.addEventListener('click', () => show(current + 1));
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    carouselEl.addEventListener('mouseenter', () => {
+      isPaused = true;
+      stopAutoplay();
+    });
+
+    carouselEl.addEventListener('mouseleave', () => {
+      isPaused = false;
+      startAutoplay();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAutoplay();
+      else startAutoplay();
+    });
 
     initCarousel();
   </script>
