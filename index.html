@@ -65,12 +65,21 @@
       startAutoplay(); // reset countdown after manual navigation
     }
 
-    async function initCarousel() {
+        async function initCarousel() {
       try {
-        const res = await fetch('photos/manifest.json', { cache: 'no-cache' });
+        const manifestPromise = fetch('photos/manifest.json', { cache: 'no-cache' });
+        const captionsPromise = fetch('photos/captions.json', { cache: 'no-cache' }).catch(() => null);
+
+        const [res, capRes] = await Promise.all([manifestPromise, captionsPromise]);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
         const data = await res.json();
         const images = data.images || [];
+
+        let customCaptions = {};
+        if (capRes && capRes.ok) {
+          customCaptions = await capRes.json();
+        }
 
         if (!images.length) {
           captionEl.textContent = 'No photos found in manifest.';
@@ -79,12 +88,15 @@
 
         const fragment = document.createDocumentFragment();
         images.forEach((item, i) => {
+          const fallbackText = item.alt || item.file || `Photo ${i + 1}`;
+          const description = customCaptions[item.file] || fallbackText;
+
           const img = document.createElement('img');
           img.src = item.src;
-          img.alt = item.alt || item.file || `Photo ${i + 1}`;
+          img.alt = description;
           img.loading = i === 0 ? 'eager' : 'lazy';
           fragment.appendChild(img);
-          captions.push(img.alt);
+          captions.push(description);
         });
 
         slidesEl.appendChild(fragment);
