@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-21T13:43:56.344Z",
+  "count": 5,
+  "images": [
+    {
+      "file": "walk-132-1.jpeg",
+      "src": "photos/walk-132-1.jpeg",
+      "alt": "walk 132 1"
+    },
+    {
+      "file": "walk-132-2.jpeg",
+      "src": "photos/walk-132-2.jpeg",
+      "alt": "walk 132 2"
+    },
+    {
+      "file": "walk-132-3.jpeg",
+      "src": "photos/walk-132-3.jpeg",
+      "alt": "walk 132 3"
+    },
+    {
+      "file": "walk-132-4.jpeg",
+      "src": "photos/walk-132-4.jpeg",
+      "alt": "walk 132 4"
+    },
+    {
+      "file": "walk-132-main.jpeg",
+      "src": "photos/walk-132-main.jpeg",
+      "alt": "walk 132 main"
+    }
+  ]
+}
