@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Photo Carousel</title>
   <style>
-    .carousel { position: relative; max-width: 900px; margin: 72px auto; overflow: hidden; border-radius: 8px; background: #111; }
+    .page-title { max-width: 900px; margin: 56px auto 0; padding: 0 14px; font-family: system-ui, sans-serif; font-size: 1.35rem; font-weight: 600; text-align: center; }
+    .carousel { position: relative; max-width: 900px; margin: 20px auto 72px; overflow: hidden; border-radius: 8px; background: #111; }
     .carousel img { width: 100%; height: 480px; object-fit: cover; display: none; }
     .carousel img.active { display: block; }
     /* tall (portrait or near-square) photos are shown whole instead of being cropped */
@@ -20,6 +21,7 @@
   </style>
 </head>
 <body>
+  <h1 class="page-title">A selection of photos from each walk.</h1>
   <div class="carousel" aria-label="Photo carousel">
     <div class="slides"></div>
     <button class="btn prev" type="button" aria-label="Previous">‹</button>
