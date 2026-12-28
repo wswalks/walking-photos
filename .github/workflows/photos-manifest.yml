@@ -47,8 +47,7 @@ jobs:
               src: `photos/${file}`,
               alt: path
                 .parse(file)
-                .name.replace(/[-_]+/g, ' ')
-                .replace(/\s+/g, ' ')
+                .name.replace(/\s+/g, ' ')
                 .trim(),
             })),
           };
