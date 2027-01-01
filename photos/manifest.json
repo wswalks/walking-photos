@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T16:59:26.250Z",
-  "count": 163,
+  "generatedAt": "2027-01-01T11:04:18.425Z",
+  "count": 164,
   "images": [
     {
       "file": "Walk 1 - Dumfries House.jpeg",
@@ -816,6 +816,11 @@
       "file": "Walk 186.6 - Sign about Catrine Voes.jpeg",
       "src": "photos/Walk 186.6 - Sign about Catrine Voes.jpeg",
       "alt": "Walk 186.6 - Sign about Catrine Voes"
+    },
+    {
+      "file": "walk-999-main.jpeg",
+      "src": "photos/walk-999-main.jpeg",
+      "alt": "walk-999-main"
     }
   ]
 }
