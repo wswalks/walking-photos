@@ -98,11 +98,37 @@
     let userPaused = false;    // Pause button pressed
     let lightboxOpen = false;
 
+    /* "Walk 18 - Castlehill Glen"  ->  "Hurlford to Moscow - 13 May 2021 - Walk 18 - Castlehill Glen"
+       The walk name and date come from the diary's walks.js, loaded below. If it can't be
+       loaded, or a photo isn't named "Walk N ...", the plain file-name caption is used. */
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    let walkInfo = null;
+    function buildWalkInfo() {
+      if (typeof WALKS === 'undefined') return;
+      walkInfo = {};
+      WALKS.forEach((w) => {
+        const m = /walk-(\d+)(?:-(\d+))?\.html/.exec(w.file || '');
+        if (!m) return;
+        const id = String(parseInt(m[1], 10)) + (m[2] ? '.' + m[2] : '');
+        const name = String(w.title || '').replace(/^\s*walk\s+[\d.]+\s*-\s*/i, '').trim();
+        const d = /^(\d{4})-(\d{2})-(\d{2})/.exec(w.date || '');
+        const date = d ? parseInt(d[3], 10) + ' ' + MONTHS[parseInt(d[2], 10) - 1] + ' ' + d[1] : '';
+        walkInfo[id] = [name, date].filter(Boolean).join(' - ');
+      });
+    }
+    function fullCaption(i) {
+      const c = captions[i] || '';
+      const m = /^\s*walk\s+(\d+)(?:\.(\d+))?/i.exec(c);
+      if (!m || !walkInfo) return c;
+      const info = walkInfo[String(parseInt(m[1], 10)) + (m[2] ? '.' + m[2] : '')];
+      return info ? info + ' - ' + c : c;
+    }
+
     function show(index) {
       if (!slides.length) return;
       current = (index + slides.length) % slides.length;
       slides.forEach((img, i) => img.classList.toggle('active', i === current));
-      captionEl.textContent = captions[current] || '';
+      captionEl.textContent = fullCaption(current);
       countEl.textContent = `Photo ${current + 1} of ${slides.length}`;
       jumpEl.value = String(current);
       updateWalkLink();
@@ -129,8 +155,8 @@
 
     function syncLightbox() {
       lbImg.src = slides[current].src;
-      lbImg.alt = captions[current] || '';
-      lbCap.textContent = captions[current] || '';
+      lbImg.alt = fullCaption(current);
+      lbCap.textContent = fullCaption(current);
     }
 
     function openLightbox() {
@@ -282,6 +308,13 @@
       else if (e.key === 'ArrowRight') goTo(current + 1);
       else if (e.key === 'Escape' && lightboxOpen) closeLightbox();
     });
+
+    (function () {
+      const sc = document.createElement('script');
+      sc.src = 'https://walkdiary.co.uk/walks.js';
+      sc.onload = () => { buildWalkInfo(); if (slides.length) show(current); };
+      document.head.appendChild(sc);
+    })();
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopAutoplay();
