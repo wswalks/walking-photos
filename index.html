@@ -99,7 +99,7 @@
     let userPaused = false;    // Pause button pressed
     let lightboxOpen = false;
 
-    /* "Walk 18 - Castlehill Glen"  ->  "Hurlford to Moscow - 13 May 2021 - Walk 18 - Castlehill Glen"
+    /* "Walk 18 - Castlehill Glen"  ->  "Walk 18 - Hurlford to Moscow - 13 May 2021 - photo: Castlehill Glen"
        The walk name and date come from the diary's walks.js, loaded below. If it can't be
        loaded, or a photo isn't named "Walk N ...", the plain file-name caption is used. */
     const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -119,10 +119,13 @@
     }
     function fullCaption(i) {
       const c = captions[i] || '';
-      const m = /^\s*walk\s+(\d+)(?:\.(\d+))?/i.exec(c);
+      const m = /^\s*walk\s+(\d+)(?:\.(\d+))?([a-z]?)\s*(?:-\s*(.*))?$/i.exec(c);
       if (!m || !walkInfo) return c;
-      const info = walkInfo[String(parseInt(m[1], 10)) + (m[2] ? '.' + m[2] : '')];
-      return info ? info + ' - ' + c : c;
+      const id = String(parseInt(m[1], 10)) + (m[2] ? '.' + m[2] : '');
+      const info = walkInfo[id];
+      if (!info) return c;
+      const photo = (m[4] || '').trim();
+      return 'Walk ' + id + m[3] + ' - ' + info + (photo ? ' - photo: ' + photo : '');
     }
 
     function show(index) {
